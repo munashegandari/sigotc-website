@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Still capture</title><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<canvas></canvas>
+<script type="module">
+import {createStage} from '/src/tour/stage.js';
+const c=document.querySelector('canvas'),gl=c.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+const s=createStage(c,gl);window.shot=(o,w,h)=>{s.size(w,h,1);s.draw(o);return c.toDataURL('image/png')};window.ok=1;
+</script>
